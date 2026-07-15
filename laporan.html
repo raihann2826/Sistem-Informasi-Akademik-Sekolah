@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan - SIAKAD SMA Negeri 1 Harapan</title>
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="laporan">
+
+    <div class="wrapper">
+        <!-- Top Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+            <div class="container-fluid px-3">
+                <button class="btn btn-primary d-lg-none me-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar" aria-controls="mobileSidebar">
+                    <i class="bi bi-list fs-4"></i>
+                </button>
+                <a class="navbar-brand d-flex align-items-center gap-2" href="dashboard.html">
+                    <img src="assets/logo.png" alt="Logo" width="30" height="30" class="rounded-circle">
+                    <span class="d-none d-sm-inline">SIAKAD SMA N 1 Harapan</span>
+                    <span class="d-inline d-sm-none">SIAKAD</span>
+                </a>
+                <div class="ms-auto d-flex align-items-center gap-3">
+                    <span class="text-white-50 d-none d-md-inline" id="currentDateText"><i class="bi bi-calendar3 me-1"></i> Rabu, 15 Juli 2026</span>
+                    <div class="dropdown">
+                        <button class="btn btn-outline-light dropdown-toggle px-3 py-1 rounded-pill" type="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                            Admin
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="userDropdown">
+                            <li><a class="dropdown-item" href="profile.html"><i class="bi bi-person-fill me-2"></i> Profil Sekolah</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="login.html"><i class="bi bi-box-arrow-right me-2"></i> Keluar</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Sidebar Desktop -->
+        <aside class="sidebar d-none d-lg-block">
+            <div class="d-flex flex-column h-100">
+                <ul class="nav flex-column mb-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">
+                            <i class="bi bi-grid-1x2-fill sidebar-icon"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="siswa.html">
+                            <i class="bi bi-people-fill sidebar-icon"></i>
+                            <span>Data Siswa</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="guru.html">
+                            <i class="bi bi-person-badge-fill sidebar-icon"></i>
+                            <span>Data Guru</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="kelas.html">
+                            <i class="bi bi-door-closed-fill sidebar-icon"></i>
+                            <span>Kelas</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="jadwal.html">
+                            <i class="bi bi-calendar3 sidebar-icon"></i>
+                            <span>Jadwal</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="nilai.html">
+                            <i class="bi bi-journal-bookmark-fill sidebar-icon"></i>
+                            <span>Nilai</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="absensi.html">
+                            <i class="bi bi-calendar-check-fill sidebar-icon"></i>
+                            <span>Absensi</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="laporan.html">
+                            <i class="bi bi-file-earmark-bar-graph-fill sidebar-icon"></i>
+                            <span>Laporan</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="profile.html">
+                            <i class="bi bi-info-circle-fill sidebar-icon"></i>
+                            <span>Profil</span>
+                        </a>
+                    </li>
+                </ul>
+                <div class="p-3 border-top bg-light">
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="bg-success rounded-circle" style="width: 10px; height: 10px;"></div>
+                        <small class="text-muted fw-semibold">Sistem Aktif</small>
+                    </div>
+                    <small class="text-muted d-block mt-1" style="font-size: 0.75rem;">Versi 1.0.0 (Prototype)</small>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Sidebar Mobile (Offcanvas) -->
+        <div class="offcanvas offcanvas-start" tabindex="-1" id="mobileSidebar" aria-labelledby="mobileSidebarLabel">
+            <div class="offcanvas-header bg-primary text-white">
+                <h5 class="offcanvas-title d-flex align-items-center gap-2" id="mobileSidebarLabel">
+                    <img src="assets/logo.png" alt="Logo" width="30" height="30" class="rounded-circle">
+                    <span>SIAKAD HARAPAN</span>
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body p-0 d-flex flex-column h-100">
+                <ul class="nav flex-column mb-auto pt-3">
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">
+                            <i class="bi bi-grid-1x2-fill sidebar-icon"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="siswa.html">
+                            <i class="bi bi-people-fill sidebar-icon"></i>
+                            <span>Data Siswa</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="guru.html">
+                            <i class="bi bi-person-badge-fill sidebar-icon"></i>
+                            <span>Data Guru</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="kelas.html">
+                            <i class="bi bi-door-closed-fill sidebar-icon"></i>
+                            <span>Kelas</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="jadwal.html">
+                            <i class="bi bi-calendar-3 sidebar-icon"></i>
+                            <span>Jadwal</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="nilai.html">
+                            <i class="bi bi-journal-bookmark-fill sidebar-icon"></i>
+                            <span>Nilai</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="absensi.html">
+                            <i class="bi bi-calendar-check-fill sidebar-icon"></i>
+                            <span>Absensi</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="laporan.html">
+                            <i class="bi bi-file-earmark-bar-graph-fill sidebar-icon"></i>
+                            <span>Laporan</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="profile.html">
+                            <i class="bi bi-info-circle-fill sidebar-icon"></i>
+                            <span>Profil</span>
+                        </a>
+                    </li>
+                </ul>
+                <div class="p-3 border-top bg-light">
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="bg-success rounded-circle" style="width: 10px; height: 10px;"></div>
+                        <small class="text-muted fw-semibold">Sistem Aktif</small>
+                    </div>
+                    <small class="text-muted d-block mt-1" style="font-size: 0.75rem;">Versi 1.0.0 (Prototype)</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Breadcrumbs -->
+            <nav aria-label="breadcrumb" class="mb-4">
+                <ol class="breadcrumb bg-white p-3 rounded shadow-sm">
+                    <li class="breadcrumb-item"><a href="dashboard.html" class="text-decoration-none">Dashboard</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Laporan Akademik</li>
+                </ol>
+            </nav>
+
+            <!-- Laporan Tabs -->
+            <div class="card card-custom border-0 p-4">
+                <h4 class="fw-bold mb-4">Pusat Laporan Akademik</h4>
+
+                <!-- Nav Tabs -->
+                <ul class="nav nav-pills mb-4" id="reportTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="siswa-tab" data-bs-toggle="tab" data-bs-target="#siswa-pane" type="button" role="tab" aria-controls="siswa-pane" aria-selected="true">
+                            <i class="bi bi-people-fill me-2"></i>Laporan Siswa
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="guru-tab" data-bs-toggle="tab" data-bs-target="#guru-pane" type="button" role="tab" aria-controls="guru-pane" aria-selected="false">
+                            <i class="bi bi-person-badge-fill me-2"></i>Laporan Guru
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="nilai-tab" data-bs-toggle="tab" data-bs-target="#nilai-pane" type="button" role="tab" aria-controls="nilai-pane" aria-selected="false">
+                            <i class="bi bi-journal-bookmark-fill me-2"></i>Laporan Nilai
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="absensi-tab" data-bs-toggle="tab" data-bs-target="#absensi-pane" type="button" role="tab" aria-controls="absensi-pane" aria-selected="false">
+                            <i class="bi bi-calendar-check-fill me-2"></i>Laporan Absensi
+                        </button>
+                    </li>
+                </ul>
+
+                <!-- Tab Content -->
+                <div class="tab-content" id="reportTabContent">
+                    
+                    <!-- Laporan Siswa -->
+                    <div class="tab-pane fade show active" id="siswa-pane" role="tabpanel" aria-labelledby="siswa-tab">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="fw-bold text-secondary mb-0">Preview Data Siswa</h5>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-sm btn-outline-primary btn-print-report"><i class="bi bi-printer me-1"></i> Cetak</button>
+                                <button class="btn btn-sm btn-primary btn-pdf-report"><i class="bi bi-file-earmark-pdf me-1"></i> Unduh PDF</button>
+                            </div>
+                        </div>
+                        <div class="table-responsive border rounded">
+                            <table class="table table-striped mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>NIS</th>
+                                        <th>Nama</th>
+                                        <th>Jenis Kelamin</th>
+                                        <th>Kelas</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="reportSiswaBody">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Laporan Guru -->
+                    <div class="tab-pane fade" id="guru-pane" role="tabpanel" aria-labelledby="guru-tab">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="fw-bold text-secondary mb-0">Preview Data Guru</h5>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-sm btn-outline-primary btn-print-report"><i class="bi bi-printer me-1"></i> Cetak</button>
+                                <button class="btn btn-sm btn-primary btn-pdf-report"><i class="bi bi-file-earmark-pdf me-1"></i> Unduh PDF</button>
+                            </div>
+                        </div>
+                        <div class="table-responsive border rounded">
+                            <table class="table table-striped mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>NIP</th>
+                                        <th>Nama Guru</th>
+                                        <th>Mata Pelajaran</th>
+                                        <th>Nomor HP</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="reportGuruBody">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Laporan Nilai -->
+                    <div class="tab-pane fade" id="nilai-pane" role="tabpanel" aria-labelledby="nilai-tab">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="fw-bold text-secondary mb-0">Preview Nilai Siswa</h5>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-sm btn-outline-primary btn-print-report"><i class="bi bi-printer me-1"></i> Cetak</button>
+                                <button class="btn btn-sm btn-primary btn-pdf-report"><i class="bi bi-file-earmark-pdf me-1"></i> Unduh PDF</button>
+                            </div>
+                        </div>
+                        <div class="table-responsive border rounded">
+                            <table class="table table-striped mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Nama Siswa</th>
+                                        <th>Mata Pelajaran</th>
+                                        <th>Nilai Akhir</th>
+                                        <th>Status Kelulusan</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="reportNilaiBody">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Laporan Absensi -->
+                    <div class="tab-pane fade" id="absensi-pane" role="tabpanel" aria-labelledby="absensi-tab">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="fw-bold text-secondary mb-0">Preview Kehadiran Siswa</h5>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-sm btn-outline-primary btn-print-report"><i class="bi bi-printer me-1"></i> Cetak</button>
+                                <button class="btn btn-sm btn-primary btn-pdf-report"><i class="bi bi-file-earmark-pdf me-1"></i> Unduh PDF</button>
+                            </div>
+                        </div>
+                        <div class="table-responsive border rounded">
+                            <table class="table table-striped mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Nama Siswa</th>
+                                        <th>Tanggal</th>
+                                        <th>Status Kehadiran</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="reportAbsensiBody">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- PDF Progress Loader Modal -->
+            <div class="modal fade" id="pdfLoaderModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-body text-center p-5">
+                            <div class="spinner-border text-primary mb-3" style="width: 3rem; height: 3rem;" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                            <h5 class="fw-bold">Menghasilkan Laporan PDF...</h5>
+                            <p class="text-muted small mb-4">Mohon tunggu sebentar, sistem sedang memproses data.</p>
+                            <div class="progress" style="height: 10px;">
+                                <div id="pdfProgressBar" class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Toast Container -->
+            <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer"></div>
+        </main>
+    </div>
+
+    <!-- Bootstrap 5 Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/script.js"></script>
+</body>
+</html>

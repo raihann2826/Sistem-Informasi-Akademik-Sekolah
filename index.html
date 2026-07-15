@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Informasi Akademik - SMA Negeri 1 Harapan</title>
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Top Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="assets/logo.png" alt="Logo" width="30" height="30" class="d-inline-block align-text-top rounded-circle">
+                SIAKAD HARAPAN
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarPortal" aria-controls="navbarPortal" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarPortal">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#profil">Profil Sekolah</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#statistik">Statistik</a>
+                    </li>
+                    <li class="nav-item ms-lg-3">
+                        <a class="btn btn-light text-primary fw-bold px-4 rounded-pill" href="login.html">
+                            <i class="bi bi-box-arrow-in-right me-1"></i> Masuk
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section text-center text-lg-start">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7">
+                    <h1 class="display-3 fw-bold mb-3 animate__animated animate__fadeInUp">Selamat Datang di SIAKAD SMA Negeri 1 Harapan</h1>
+                    <p class="lead mb-4 fs-4 opacity-90 animate__animated animate__fadeInUp animate__delay-1s">Sistem Informasi Akademik terpadu untuk kemudahan akses informasi nilai, absensi, jadwal pelajaran, dan administrasi sekolah.</p>
+                    <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start animate__animated animate__fadeInUp animate__delay-2s">
+                        <a href="login.html" class="btn btn-primary btn-lg px-5 rounded-pill shadow-lg"><i class="bi bi-grid-fill me-2"></i>Dashboard</a>
+                        <a href="#profil" class="btn btn-outline-light btn-lg px-5 rounded-pill"><i class="bi bi-info-circle me-2"></i>Tentang Kami</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Stats -->
+    <section id="statistik" class="py-5">
+        <div class="container">
+            <div class="row text-center g-4">
+                <div class="col-md-3 col-sm-6">
+                    <div class="card card-custom p-4 border-0">
+                        <div class="card-body">
+                            <div class="feature-icon mb-2">
+                                <i class="bi bi-people-fill text-primary"></i>
+                            </div>
+                            <h3 class="fw-bold mb-1">500+</h3>
+                            <p class="text-muted mb-0">Siswa Aktif</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card card-custom p-4 border-0">
+                        <div class="card-body">
+                            <div class="feature-icon mb-2">
+                                <i class="bi bi-person-badge-fill text-success"></i>
+                            </div>
+                            <h3 class="fw-bold mb-1">45+</h3>
+                            <p class="text-muted mb-0">Guru & Staf</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card card-custom p-4 border-0">
+                        <div class="card-body">
+                            <div class="feature-icon mb-2">
+                                <i class="bi bi-door-closed-fill text-warning"></i>
+                            </div>
+                            <h3 class="fw-bold mb-1">18</h3>
+                            <p class="text-muted mb-0">Kelas Modern</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card card-custom p-4 border-0">
+                        <div class="card-body">
+                            <div class="feature-icon mb-2">
+                                <i class="bi bi-award-fill text-info"></i>
+                            </div>
+                            <h3 class="fw-bold mb-1">A+</h3>
+                            <p class="text-muted mb-0">Akreditasi</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profile & Vision Mission Section -->
+    <section id="profil" class="py-5 bg-white">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <img src="assets/hero.jpg" class="img-fluid rounded-4 shadow-lg" alt="Sekolah">
+                </div>
+                <div class="col-lg-6">
+                    <h2 class="fw-bold text-dark mb-4">Profil SMA Negeri 1 Harapan</h2>
+                    <p class="text-muted lead">SMA Negeri 1 Harapan berkomitmen melahirkan generasi yang cerdas, berkarakter, inovatif, dan berwawasan lingkungan global.</p>
+                    
+                    <div class="accordion accordion-flush mt-4" id="visionMissionAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="flush-headingOne">
+                                <button class="accordion-button collapsed fw-semibold text-primary" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseOne" aria-expanded="false" aria-controls="flush-collapseOne">
+                                    Visi Sekolah
+                                </button>
+                            </h2>
+                            <div id="flush-collapseOne" class="accordion-collapse collapse" aria-labelledby="flush-headingOne" data-bs-parent="#visionMissionAccordion">
+                                <div class="accordion-body text-muted">
+                                    Menjadi institusi pendidikan unggulan nasional yang berlandaskan iman, ilmu, dan budi pekerti luhur dalam menyongsong tantangan global abad ke-21.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="flush-headingTwo">
+                                <button class="accordion-button collapsed fw-semibold text-primary" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseTwo" aria-expanded="false" aria-controls="flush-collapseTwo">
+                                    Misi Sekolah
+                                </button>
+                            </h2>
+                            <div id="flush-collapseTwo" class="accordion-collapse collapse" aria-labelledby="flush-headingTwo" data-bs-parent="#visionMissionAccordion">
+                                <div class="accordion-body text-muted">
+                                    <ol class="ps-3">
+                                        <li>Menyelenggarakan proses pembelajaran berkualitas berbasis teknologi digital.</li>
+                                        <li>Membentuk karakter siswa yang santun, kreatif, disiplin, dan bertanggung jawab.</li>
+                                        <li>Memfasilitasi minat dan bakat siswa di bidang akademis dan non-akademis.</li>
+                                        <li>Membangun kemitraan strategis dengan orang tua, alumni, dan dunia industri.</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-4 text-center">
+        <div class="container">
+            <p class="mb-1">&copy; 2026 SMA Negeri 1 Harapan. Hak Cipta Dilindungi.</p>
+            <small class="text-muted">Proyek Prototype - Analisis dan Perancangan Sistem Informasi Akademik Sekolah</small>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mata Pelajaran - SIAKAD SMA Negeri 1 Harapan</title>
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="mapel">
+
+    <div class="wrapper">
+        <!-- Top Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+            <div class="container-fluid px-3">
+                <button class="btn btn-primary d-lg-none me-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar" aria-controls="mobileSidebar">
+                    <i class="bi bi-list fs-4"></i>
+                </button>
+                <a class="navbar-brand d-flex align-items-center gap-2" href="dashboard.html">
+                    <img src="assets/logo.png" alt="Logo" width="30" height="30" class="rounded-circle">
+                    <span class="d-none d-sm-inline">SIAKAD SMA N 1 Harapan</span>
+                    <span class="d-inline d-sm-none">SIAKAD</span>
+                </a>
+                <div class="ms-auto d-flex align-items-center gap-3">
+                    <span class="text-white-50 d-none d-md-inline" id="currentDateText"><i class="bi bi-calendar3 me-1"></i> Rabu, 15 Juli 2026</span>
+                    <div class="dropdown">
+                        <button class="btn btn-outline-light dropdown-toggle px-3 py-1 rounded-pill" type="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                            Admin
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="userDropdown">
+                            <li><a class="dropdown-item" href="profile.html"><i class="bi bi-person-fill me-2"></i> Profil Sekolah</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="login.html"><i class="bi bi-box-arrow-right me-2"></i> Keluar</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Sidebar Desktop Placeholder -->
+        <aside class="sidebar d-none d-lg-block" id="sidebarContainer"></aside>
+
+        <!-- Sidebar Mobile Placeholder -->
+        <div class="offcanvas offcanvas-start" tabindex="-1" id="mobileSidebar" aria-labelledby="mobileSidebarLabel">
+            <div id="mobileSidebarContainer" class="d-flex flex-column h-100"></div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Breadcrumbs -->
+            <nav aria-label="breadcrumb" class="mb-4">
+                <ol class="breadcrumb bg-white p-3 rounded shadow-sm">
+                    <li class="breadcrumb-item"><a href="dashboard.html" class="text-decoration-none">Dashboard</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Mata Pelajaran</li>
+                </ol>
+            </nav>
+
+            <!-- Table Card -->
+            <div class="card card-custom border-0 p-4">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+                    <div>
+                        <h4 class="fw-bold mb-1">Daftar Mata Pelajaran</h4>
+                        <p class="text-muted mb-0">Kelola kurikulum dan mata pelajaran sekolah</p>
+                    </div>
+                    <div>
+                        <button class="btn btn-primary d-flex align-items-center gap-2 rounded-pill px-4" id="btnTambahMapel">
+                            <i class="bi bi-plus-circle"></i> Tambah Mata Pelajaran
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filters & Search -->
+                <div class="row mb-3 g-3">
+                    <div class="col-md-4">
+                        <div class="input-group">
+                            <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
+                            <input type="text" id="searchMapel" class="form-control border-start-0" placeholder="Cari Kode atau Mata Pelajaran...">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Table Content -->
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Kode Mapel</th>
+                                <th>Nama Mata Pelajaran</th>
+                                <th>KKM</th>
+                                <th>Jam per Minggu</th>
+                                <th class="actions-column">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="mapelTableBody">
+                            <!-- Dynamic contents loaded from script.js -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Toast Container -->
+            <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer"></div>
+        </main>
+    </div>
+
+    <!-- Modal Form (Add & Edit) -->
+    <div class="modal fade" id="addEditMapelModal" tabindex="-1" aria-labelledby="mapelModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="mapelModalTitle">Tambah Mata Pelajaran</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="mapelForm" class="needs-validation" novalidate>
+                    <div class="modal-body p-4">
+                        <div class="mb-3">
+                            <label for="mapel_kode" class="form-label">Kode Mata Pelajaran</label>
+                            <input type="text" class="form-control" id="mapel_kode" required placeholder="Contoh: M-101">
+                            <div class="invalid-feedback">Kode mata pelajaran wajib diisi!</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="mapel_nama" class="form-label">Nama Mata Pelajaran</label>
+                            <input type="text" class="form-control" id="mapel_nama" required placeholder="Contoh: Matematika">
+                            <div class="invalid-feedback">Nama mata pelajaran wajib diisi!</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="mapel_kkm" class="form-label">Nilai KKM</label>
+                            <input type="number" class="form-control" id="mapel_kkm" min="50" max="100" required placeholder="Contoh: 75">
+                            <div class="invalid-feedback">Isi KKM yang valid (50 - 100)!</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="mapel_jam" class="form-label">Jumlah Jam Pelajaran / Minggu</label>
+                            <input type="number" class="form-control" id="mapel_jam" min="1" max="10" required placeholder="Contoh: 4">
+                            <div class="invalid-feedback">Isi jumlah jam belajar yang valid (1 - 10)!</div>
+                        </div>
+                    </div>
+                    <div class="modal-footer p-3">
+                        <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-primary rounded-pill px-4">Simpan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/script.js"></script>
+</body>
+</html>

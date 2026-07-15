@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - SIAKAD SMA Negeri 1 Harapan</title>
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="login">
+
+    <div class="container-fluid login-container">
+        <div class="row min-vh-100">
+            <!-- Left Side: Login Form -->
+            <div class="col-lg-5 login-form-col p-5">
+                <div class="login-card p-4">
+                    <div class="text-center mb-4">
+                        <img src="assets/logo.png" alt="Logo" width="70" class="mb-3 rounded-circle">
+                        <h2 class="fw-bold">Masuk SIAKAD</h2>
+                        <p class="text-muted text-center">Silakan masuk menggunakan akun SIAKAD Anda</p>
+                    </div>
+
+                    <!-- Error alert -->
+                    <div id="loginErrorAlert" class="alert alert-danger d-none alert-dismissible fade show" role="alert">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i> Username atau password salah!
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+
+                    <form id="loginForm" class="needs-validation" novalidate>
+                        <div class="mb-3">
+                            <label for="username" class="form-label">Username</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="bi bi-person text-muted"></i></span>
+                                <input type="text" class="form-control" id="username" placeholder="Masukkan username" required autocomplete="username">
+                                <div class="invalid-feedback">Username wajib diisi!</div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="bi bi-lock text-muted"></i></span>
+                                <input type="password" class="form-control" id="password" placeholder="Masukkan password" required autocomplete="current-password">
+                                <div class="invalid-feedback">Password wajib diisi!</div>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input" id="rememberMe">
+                                <label class="form-check-label text-muted" for="rememberMe">Ingat Saya</label>
+                            </div>
+                            <a href="#" class="text-decoration-none text-primary fw-semibold"><small>Lupa Password?</small></a>
+                        </div>
+                        
+                        <div class="row g-2 mb-4">
+                            <div class="col-8">
+                                <button type="submit" class="btn btn-primary btn-lg w-100 rounded-3 shadow">
+                                    <i class="bi bi-box-arrow-in-right me-2"></i> Masuk
+                                </button>
+                            </div>
+                            <div class="col-4">
+                                <button type="reset" class="btn btn-outline-secondary btn-lg w-100 rounded-3">
+                                    Reset
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- Demo Accounts Accordion Helper -->
+                    <div class="accordion mb-4" id="demoAccountsAccordion">
+                        <div class="accordion-item border border-light">
+                            <h2 class="accordion-header" id="headingDemo">
+                                <button class="accordion-button collapsed py-2 px-3 bg-light text-primary fw-bold" style="font-size: 0.85rem;" type="button" data-bs-toggle="collapse" data-bs-target="#collapseDemo" aria-expanded="false" aria-controls="collapseDemo">
+                                    <i class="bi bi-key-fill me-2"></i>Akun Demo Penilaian (6 Peran)
+                                </button>
+                            </h2>
+                            <div id="collapseDemo" class="accordion-collapse collapse" aria-labelledby="headingDemo" data-bs-parent="#demoAccountsAccordion">
+                                <div class="accordion-body p-2" style="font-size: 0.75rem;">
+                                    <table class="table table-sm table-bordered mb-0">
+                                        <thead>
+                                            <tr class="table-primary">
+                                                <th>Peran (Role)</th>
+                                                <th>Username</th>
+                                                <th>Password</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><td>Kepala Sekolah</td><td><code>kepsek</code></td><td><code>kepsek123</code></td></tr>
+                                            <tr><td>Tata Usaha (TU)</td><td><code>tu</code></td><td><code>tu123</code></td></tr>
+                                            <tr><td>Guru Pengajar</td><td><code>guru</code></td><td><code>guru123</code></td></tr>
+                                            <tr><td>Wali Kelas</td><td><code>wali</code></td><td><code>wali123</code></td></tr>
+                                            <tr><td>Siswa</td><td><code>siswa</code></td><td><code>siswa123</code></td></tr>
+                                            <tr><td>Orang Tua</td><td><code>ortu</code></td><td><code>ortu123</code></td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-3">
+                        <a href="index.html" class="text-decoration-none text-muted"><i class="bi bi-arrow-left"></i> Kembali ke Beranda</a>
+                    </div>
+                    
+                    <div class="text-center mt-4 border-top pt-3 text-muted" style="font-size: 0.75rem;">
+                        &copy; 2026 SMA Negeri 1 Harapan. Hak Cipta Dilindungi.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: School Illustration Banner -->
+            <div class="col-lg-7 login-illustration-col d-none d-lg-flex">
+                <div class="text-start max-width-500">
+                    <h1 class="display-4 fw-bold mb-3">SMA Negeri 1 Harapan</h1>
+                    <p class="fs-4 opacity-75">Sistem Informasi Akademik Sekolah Terintegrasi</p>
+                    <hr class="w-25 border-3 my-4">
+                    <p class="lead">Mengakomodasi analisis perancangan sistem informasi secara efektif dan menyajikan antarmuka visual prototipe yang optimal untuk sivitas akademika.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/script.js"></script>
+</body>
+</html>
